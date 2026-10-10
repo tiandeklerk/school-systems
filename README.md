@@ -9,26 +9,17 @@ Included: 🇳🇱 Netherlands (in depth), 🇬🇧 England, 🇩🇪 Germany, �
 
 ## Run it
 
-### Docker
+It is a plain static site with no build step, framework or server code. Everything lives in `site/`, and all paths are relative.
 
-```sh
-docker compose up -d --build        # → http://localhost:8080
-# or
-docker build -t school-lines .
-docker run --rm -p 8080:8080 school-lines
-```
-
-The image is `nginx-unprivileged` (non-root, port 8080) serving static files. It has security headers, gzip and a `/healthz` endpoint for health checks. The build checks all country data first and fails if the data is invalid. The compose file runs the container with a read-only filesystem.
-
-### Without Docker
-
-There is no build step. Serve the `site/` folder with any static file server:
+**Local preview** (the browser needs a server for ES modules; opening `index.html` as a file will not work):
 
 ```sh
 npm start                 # npx serve site -l 8080
 # or
 python3 -m http.server 8080 --directory site
 ```
+
+**Hosting on your blog:** copy the contents of `site/` into a folder in the blog repo, for example `school-lines/`. It will then be served at `https://tiandeklerk.com/school-lines/`. Links use `#` hashes (`#/nl`, `#/compare/nl,en`), so no server rewrite rules are needed. If the blog is built with Jekyll on GitHub Pages, no extra configuration is needed either: no file or folder starts with `_`.
 
 ## Project layout
 
@@ -41,7 +32,6 @@ site/
   js/data/index.js     country registry + ISCED labels
   js/data/<cc>.js      one file per country
 scripts/validate.mjs   data checks (ids, references, overlaps, label fit)
-Dockerfile, docker/nginx.conf, docker-compose.yml
 ```
 
 ## Adding or correcting a country
