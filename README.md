@@ -20,6 +20,8 @@ School systems around the world drawn as metro (London Underground–style) line
 - **Africa:** Egypt, Kenya, Nigeria, South Africa
 - **Oceania:** Australia, New Zealand
 
+The design matches [tiandeklerk.com](https://tiandeklerk.com): the same colours, Inter + JetBrains Mono, the same header, and a shared light/dark preference (`cw-theme` in localStorage, so the choice carries over when hosted on the same domain).
+
 Each country lists its sources inside the app. Fare figures that could not be confirmed against a source are marked as estimates (shown with "~"). Stations with no reliable figure show "?" rather than a guess. Comparable statistics (attainment, PPP, GDP per capita, exchange rates) come from the World Bank API through `scripts/fetch-stats.mjs`.
 
 ## Run it

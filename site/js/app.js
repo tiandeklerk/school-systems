@@ -46,19 +46,17 @@ const unit = () => (state.view === 'compare' && state.unit === 'local' ? 'USD' :
 const money = (amount, c, opts) => formatMoney(convert(amount, c, unit(), countries), opts);
 
 // ---------- theme ----------
+// Shares the "cw-theme" preference with tiandeklerk.com (html.dark is set before paint in index.html).
 const themeBtn = document.getElementById('themeBtn');
-function applyTheme(t) {
-  if (t) document.documentElement.dataset.theme = t;
-  else delete document.documentElement.dataset.theme;
-}
-applyTheme(store.get('theme'));
+const themeLabel = document.getElementById('themeLabel');
+const syncTheme = () => {
+  themeLabel.textContent = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+};
+syncTheme();
 themeBtn.addEventListener('click', () => {
-  const dark =
-    document.documentElement.dataset.theme === 'dark' ||
-    (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-  const next = dark ? 'light' : 'dark';
-  applyTheme(next);
-  store.set('theme', next);
+  const dark = document.documentElement.classList.toggle('dark');
+  store.set('cw-theme', dark ? 'dark' : 'light');
+  syncTheme();
 });
 
 // ---------- routing ----------
@@ -483,7 +481,7 @@ function openPanel(cid, sid, { scroll = false } = {}) {
   let fare = '';
   if (hasCost(s)) {
     const local = formatMoney({ value: s.cost.amount, currency: c.currency }, { compact: false });
-    const conv = ['local'].includes(unit()) ? '' : ` <span class="muted">(${esc(money(s.cost.amount, c, { compact: false }))}${unit() === 'GDP' ? ' of GDP per head' : ''})</span>`;
+    const conv = unit() === 'local' || s.cost.amount === 0 ? '' : ` <span class="muted">(${esc(money(s.cost.amount, c, { compact: false }))}${unit() === 'GDP' ? ' of GDP per head' : ''})</span>`;
     const cc = cumulativeCost(c, L, s);
     fare = `<h3>Fare</h3>
       <p class="fare"><b>${esc(local)}</b>${s.cost.amount > 0 ? ' per year' : ''}${conv}${s.cost.src != null ? srcLink(s.cost.src) : ''}</p>
