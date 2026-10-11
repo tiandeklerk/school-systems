@@ -10,6 +10,7 @@ School systems around the world drawn as metro (London Underground–style) line
   - *Fare to here*: total fees from the start of compulsory school to the end of a stage, along its route.
   - *% reaching*: the share of adults (25+) who completed at least that level (UNESCO-UIS), or the cohort share at that stop where the country's own statistics are available (marked *).
 - **Currencies.** Fares can be shown in the local currency, any of the countries' currencies at live exchange rates (open.er-api.com, falling back to World Bank annual averages), **PPP international dollars**, or **% of GDP per capita**. The last two are the fairer ways to compare affordability.
+- **Horizontal / vertical maps.** Switch the orientation: vertical maps run age top-to-bottom, which suits phones and is the default on narrow screens. In compare view the countries then sit side by side in columns. The country picker collapses on mobile.
 - **Median terminus.** A red dot on each line marks the level at which the median adult's education ends, based on UNESCO-UIS attainment data.
 
 **38 systems:**

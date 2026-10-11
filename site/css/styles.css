@@ -269,3 +269,37 @@ a.src { font-size: 12px; margin-left: 6px; }
 .fares tbody th { font-weight: 700; color: var(--muted); width: 220px; }
 .fares td small { display: block; color: var(--muted); font-size: 12px; }
 .est { color: var(--stop); font-weight: 700; }
+
+/* ---------- collapsible country picker ---------- */
+.picker-wrap { margin: 0 0 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); }
+.picker-wrap > summary { list-style: none; cursor: pointer; padding: 10px 14px; font-family: var(--mono); font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.picker-wrap > summary::-webkit-details-marker { display: none; }
+.picker-wrap > summary .chg { margin-left: auto; color: var(--accent); font-size: 12px; }
+.picker-wrap > summary .chg::after { content: " ▾"; }
+.picker-wrap[open] > summary { border-bottom: 1px solid var(--rule); }
+.picker-wrap[open] > summary .chg::after { content: " ▴"; }
+.picker-wrap .picker { padding: 12px 14px; margin: 0; }
+
+/* ---------- vertical maps ---------- */
+.mapbox.v { max-height: 78vh; overflow: auto; overscroll-behavior: contain; }
+.stack.v { display: flex; flex-direction: row; align-items: flex-start; }
+.stack.v .stack-row { flex-direction: column; border-bottom: 0; border-right: 1px solid var(--rule); width: max-content; min-width: 0; }
+.stack.v .stack-row:last-child { border-right: 0; }
+.stack.v .stack-label { position: sticky; top: 0; left: auto; width: auto; flex: none; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--rule); flex-direction: row; align-items: center; gap: 8px; font-size: 14px; }
+.stack.v .stack-label .flag { font-size: 18px; }
+.seg.orient button { font-family: var(--mono); font-size: 12px; }
+
+@media (max-width: 640px) {
+  .seg { flex-wrap: wrap; border-radius: 12px; }
+  .seg button { padding: 6px 10px 5px; font-size: 12.5px; }
+  .modectl { gap: 8px; }
+  .keys { gap: 6px 12px; font-size: 11.5px; }
+  .stack.v .stack-label { padding: 6px 8px; font-size: 12px; }
+  .agectl input[type=range] { flex-basis: 140px; }
+  .hero { padding: 28px 0 18px; }
+  .lede { font-size: 15.5px; }
+  .intro { padding: 14px; }
+  .fares tbody th { width: auto; }
+}
+/* Keep vertical compare headers one line high so the age axes stay aligned. */
+.stack.v .stack-label { height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; max-width: 100%; }
