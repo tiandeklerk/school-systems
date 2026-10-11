@@ -1,6 +1,9 @@
 // United States — education is run by states and ~13,000 local school districts.
 export default {
   id: 'us',
+  iso3: 'USA',
+  region: 'Americas',
+  currency: 'USD',
   name: 'United States',
   localName: 'United States',
   flag: '🇺🇸',

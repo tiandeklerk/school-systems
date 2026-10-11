@@ -1,6 +1,9 @@
 // England (UK) — Scotland, Wales and Northern Ireland have separate systems.
 export default {
   id: 'en',
+  iso3: 'GBR',
+  region: 'Europe',
+  currency: 'GBP',
   name: 'England',
   localName: 'England (UK)',
   flag: '🇬🇧',

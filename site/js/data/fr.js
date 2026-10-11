@@ -1,6 +1,9 @@
 // France — national system run by the Ministère de l'Éducation nationale.
 export default {
   id: 'fr',
+  iso3: 'FRA',
+  region: 'Europe',
+  currency: 'EUR',
   name: 'France',
   localName: 'France',
   flag: '🇫🇷',

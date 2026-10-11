@@ -2,6 +2,9 @@
 // Ages are typical ages at the start of each stage (school year starts ~1 September).
 export default {
   id: 'nl',
+  iso3: 'NLD',
+  region: 'Europe',
+  currency: 'EUR',
   name: 'Netherlands',
   localName: 'Nederland',
   flag: '🇳🇱',

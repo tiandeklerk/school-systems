@@ -2,6 +2,9 @@
 // This map shows the common structure; the notes call out the main state differences.
 export default {
   id: 'de',
+  iso3: 'DEU',
+  region: 'Europe',
+  currency: 'EUR',
   name: 'Germany',
   localName: 'Deutschland',
   flag: '🇩🇪',

@@ -1,6 +1,9 @@
 // Finland — nine-year comprehensive school, compulsory education extended to 18 in 2021.
 export default {
   id: 'fi',
+  iso3: 'FIN',
+  region: 'Europe',
+  currency: 'EUR',
   name: 'Finland',
   localName: 'Suomi',
   flag: '🇫🇮',
