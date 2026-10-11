@@ -1,0 +1,13 @@
+{
+  "name": "school-lines",
+  "version": "1.0.0",
+  "private": true,
+  "description": "School systems around the world drawn as metro lines and compared by age.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve@14.2.4 site -l 8080",
+    "validate": "node scripts/validate.mjs",
+    "stats": "node scripts/fetch-stats.mjs",
+    "preview": "node scripts/preview.mjs"
+  }
+}
