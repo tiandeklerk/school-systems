@@ -12,7 +12,15 @@ School systems around the world drawn as metro (London Underground–style) line
 - **Currencies.** Fares can be shown in the local currency, any of the countries' currencies at live exchange rates (open.er-api.com, falling back to World Bank annual averages), **PPP international dollars**, or **% of GDP per capita**. The last two are the fairer ways to compare affordability.
 - **Median terminus.** A red dot on each line marks the level at which the median adult's education ends, based on UNESCO-UIS attainment data.
 
-Each country lists its sources inside the app. Comparable statistics (attainment, PPP, GDP per capita, exchange rates) come from the World Bank API through `scripts/fetch-stats.mjs`.
+**38 systems:**
+- **Europe:** Austria, Belgium (Flanders), Denmark, England, Finland, France, Germany, Ireland, Italy, Netherlands, Norway, Poland, Portugal, Russia, Scotland, Spain, Sweden, Switzerland, Türkiye
+- **Americas:** Argentina, Brazil, Canada (Ontario), Chile, Mexico, United States
+- **Asia:** China, India, Indonesia, Japan, Singapore, South Korea
+- **Middle East:** Saudi Arabia
+- **Africa:** Egypt, Kenya, Nigeria, South Africa
+- **Oceania:** Australia, New Zealand
+
+Each country lists its sources inside the app. Fare figures that could not be confirmed against a source are marked as estimates (shown with "~"). Stations with no reliable figure show "?" rather than a guess. Comparable statistics (attainment, PPP, GDP per capita, exchange rates) come from the World Bank API through `scripts/fetch-stats.mjs`.
 
 ## Run it
 

@@ -190,7 +190,7 @@ export function formatMoney(v, { compact = true } = {}) {
   }
   if (v.value === 0) return 'free';
   if (v.currency === 'PPP') {
-    return `Int$${new Intl.NumberFormat('en', { notation: compact ? 'compact' : 'standard', maximumSignificantDigits: compact ? 2 : 6 }).format(v.value)}`;
+    return `Int$${new Intl.NumberFormat('en', compact ? { notation: 'compact', maximumSignificantDigits: 2 } : { maximumFractionDigits: 0 }).format(v.value)}`;
   }
   try {
     return new Intl.NumberFormat('en', {

@@ -29,13 +29,13 @@ async function fetchIndicator(code) {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const [, rows] = await res.json();
-      const latest = {};
+      // All non-null observations per country: { ISO3: { year: value } }
+      const byYear = {};
       for (const r of rows || []) {
         if (r.value == null) continue;
-        const k = r.countryiso3code;
-        if (!latest[k] || +r.date > +latest[k].year) latest[k] = { value: +r.value.toFixed(r.value < 10 ? 3 : 1), year: +r.date };
+        (byYear[r.countryiso3code] ||= {})[+r.date] = +r.value.toFixed(r.value < 10 ? 3 : 1);
       }
-      return latest;
+      return byYear;
     } catch (e) {
       console.warn(`retry ${code}: ${e.message}`);
       await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
@@ -44,22 +44,31 @@ async function fetchIndicator(code) {
   throw new Error(`failed to fetch ${code}`);
 }
 
-const out = {};
-for (const iso of iso3s) out[iso] = {};
-for (const [key, code] of Object.entries(INDICATORS)) {
-  const data = await fetchIndicator(code);
-  for (const iso of iso3s) if (data[iso]) out[iso][key] = data[iso];
-}
+const raw = {};
+for (const [key, code] of Object.entries(INDICATORS)) raw[key] = await fetchIndicator(code);
 
-// Attainment values must come from one survey year to be consistent: use the
-// latest year that has the upper-secondary figure and drop other years.
+const out = {};
 for (const iso of iso3s) {
-  const s = out[iso];
-  const year = s.upperSecondary?.year ?? s.bachelor?.year;
-  const att = {};
-  for (const k of ATTAINMENT) if (s[k] && s[k].year === year) att[k] = s[k].value;
-  for (const k of ATTAINMENT) delete s[k];
-  if (year) s.attainment = { year, ...att };
+  const s = (out[iso] = {});
+  // Economic indicators: latest available year.
+  for (const key of ['ppp', 'gdpPerCapita', 'usdRate']) {
+    const years = Object.keys(raw[key][iso] || {}).map(Number);
+    if (years.length) {
+      const year = Math.max(...years);
+      s[key] = { value: raw[key][iso][year], year };
+    }
+  }
+  // Attainment values must come from one survey year to be consistent: use the
+  // year with the most levels reported (the latest year among ties).
+  const counts = {};
+  for (const k of ATTAINMENT) for (const y of Object.keys(raw[k][iso] || {})) counts[y] = (counts[y] || 0) + 1;
+  const best = Object.entries(counts).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+  if (best) {
+    const year = +best[0];
+    const att = { year };
+    for (const k of ATTAINMENT) if (raw[k][iso]?.[year] != null) att[k] = raw[k][iso][year];
+    s.attainment = att;
+  }
 }
 
 const today = new Date().toISOString().slice(0, 10);
