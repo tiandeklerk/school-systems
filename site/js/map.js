@@ -252,8 +252,11 @@ export function renderMap(country, opts = {}) {
       // Marker
       if (L.interchange.has(s.id)) out.push(`<circle class="ix" cx="${px}" cy="${yl}" r="8"/>`);
       else out.push(`<rect class="tk" x="${px - 2.5}" y="${yl - 14}" width="5" height="14" fill="${l.color}"/>`);
+      const sub = opts.labelFor ? opts.labelFor(s) : ageRange(s);
+      if (opts.medianIds?.has(s.id))
+        out.push(`<circle class="median" cx="${endX - 11}" cy="${yl}" r="6.5"><title>The median adult's education ends at this level</title></circle>`);
       if (s.exam) {
-        const ex = px + 1 + textWidth(ageRange(s), 10.5) * 1.08 + 9;
+        const ex = px + 1 + textWidth(sub, 10.5) * 1.08 + 9;
         out.push(`<rect class="exam" x="${ex - 3.5}" y="${yl + 15}" width="7" height="7" transform="rotate(45 ${ex} ${yl + 18.5})"><title>${esc(s.exam)}</title></rect>`);
       }
       // Labels
@@ -269,7 +272,7 @@ export function renderMap(country, opts = {}) {
         ly -= 15;
       }
       out.push(rows.join(''));
-      out.push(`<text class="lab-age" x="${px + 1}" y="${yl + 22}">${ageRange(s)}</text>`);
+      out.push(`<text class="lab-age${opts.labelFor ? ' lab-val' : ''}" x="${px + 1}" y="${yl + 22}">${esc(sub)}</text>`);
       // Line name under its first station, if it fits before the next line on this lane.
       const nextOnLane = Math.min(
         ...country.lines

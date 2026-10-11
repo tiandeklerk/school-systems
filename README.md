@@ -1,11 +1,18 @@
 # School Lines
 
-School systems drawn as metro (London Underground–style) lines, lined up by **age** so countries can be compared.
+School systems around the world drawn as metro (London Underground–style) lines, lined up by **age** so countries can be compared.
 
-- **Explore a country.** Every stage of schooling is a station, placed at the age pupils usually reach it. Branches show the routes pupils can take, dotted lines show transfers between routes, and diamonds mark exams and diplomas. Shading shows compulsory education and the "must study or train" years. Click a station to see its description, key dates, ISCED level, and the next stops from there.
-- **Compare by age.** Pick up to three countries. The maps are stacked on one shared age axis, so an age cursor shows what a child of that age is doing in each country. A year-by-year table sits underneath.
+- **Explore a country.** Every stage of schooling is a station, placed at the age pupils usually reach it. Branches show the routes pupils can take, dotted lines show transfers between routes, and diamonds mark exams and diplomas. Shading shows compulsory education and the "must study or train" years. Click a station for its description, key dates, ISCED level, fare, how many people get that far, and the next stops.
+- **Compare by age.** Pick up to three countries. The maps are stacked on one shared age axis, with an age cursor, a side-by-side readout, a year-by-year table, attainment bars and a fares table.
+- **Show on stations** (toggle):
+  - *Ages*: the typical age range.
+  - *Fare / year*: typical annual fees at a public provider, with the private-sector fee in the details panel where private provision matters.
+  - *Fare to here*: total fees from the start of compulsory school to the end of a stage, along its route.
+  - *% reaching*: the share of adults (25+) who completed at least that level (UNESCO-UIS), or the cohort share at that stop where the country's own statistics are available (marked *).
+- **Currencies.** Fares can be shown in the local currency, any of the countries' currencies at live exchange rates (open.er-api.com, falling back to World Bank annual averages), **PPP international dollars**, or **% of GDP per capita**. The last two are the fairer ways to compare affordability.
+- **Median terminus.** A red dot on each line marks the level at which the median adult's education ends, based on UNESCO-UIS attainment data.
 
-Included: 🇳🇱 Netherlands (in depth), 🇬🇧 England, 🇩🇪 Germany, 🇫🇷 France, 🇫🇮 Finland, 🇺🇸 United States. Each country lists its official sources inside the app.
+Each country lists its sources inside the app. Comparable statistics (attainment, PPP, GDP per capita, exchange rates) come from the World Bank API through `scripts/fetch-stats.mjs`.
 
 ## Run it
 
@@ -31,36 +38,16 @@ site/
   js/map.js            SVG metro-map renderer (x-axis = age)
   js/data/index.js     country registry + ISCED labels
   js/data/<cc>.js      one file per country
-scripts/validate.mjs   data checks (ids, references, overlaps, label fit)
+  js/metrics.js        fares, currency conversion, attainment helpers
+  js/data/stats.js     generated World Bank / UIS statistics (do not edit)
+scripts/validate.mjs   data checks (ids, references, overlaps, crossing branches, costs, label fit)
+scripts/preview.mjs    render one country's map to a PNG
+scripts/fetch-stats.mjs  refresh stats.js from the World Bank API
 ```
 
 ## Adding or correcting a country
 
-Create `site/js/data/<code>.js`, register it in `site/js/data/index.js`, and run `npm run validate`.
-
-```js
-export default {
-  id: 'xx', name: 'Country', localName: 'Local name', flag: '🏳️',
-  summary: '…', ageNote: 'How ages / cut-off dates work…',
-  compulsory: { from: 6, to: 16, label: 'Compulsory 6–16', note: '…',
-                extendedTo: 18, extendedLabel: 'Training duty to 18', extendedNote: '…' },
-  lines: [
-    // lane: vertical position (0 = main trunk, negative = above, positive = below)
-    // from: station id this line branches off from
-    { id: 'primary', name: 'Primary', color: '#D2322D', lane: 0, desc: '…' },
-    { id: 'academic', name: 'Academic', color: '#7A3E9D', lane: -1, from: 'xx-p6', desc: '…' },
-  ],
-  stations: [
-    // ages: [start, end] typical age; isced: 0–8; exam: diploma/exam at the end; events: key moments
-    { id: 'xx-p6', line: 'primary', name: 'Grade 6', local: 'Local name', ages: [11, 12], isced: 1,
-      desc: '…', exam: 'Primary certificate', events: ['National test (May)'] },
-  ],
-  transfers: [{ from: 'xx-a', to: 'xx-b', label: 'A → B', desc: 'Conditions, cost in years…' }],
-  sources: [{ title: 'Ministry of Education', url: 'https://…' }],
-};
-```
-
-Conventions: ages are the typical age at the **start** of a stage. Lines on the same lane must not overlap in age. Keep station names short (a 1-year station has about 70px of room); put the full local name in `local`.
+See [DATA.md](DATA.md) for the full schema, including the cost and share fields. In short: create `site/js/data/<id>.js`, register it in `site/js/data/index.js`, run `node scripts/fetch-stats.mjs` to fetch its statistics, then run `npm run validate`.
 
 ## Accuracy notes
 
