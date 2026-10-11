@@ -263,3 +263,4 @@ a.src { font-size: 12px; margin-left: 6px; }
 .fares thead th { font-weight: 800; }
 .fares tbody th { font-weight: 700; color: var(--muted); width: 220px; }
 .fares td small { display: block; color: var(--muted); font-size: 12px; }
+.est { color: var(--accent); font-weight: 700; }

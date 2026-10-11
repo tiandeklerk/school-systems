@@ -90,13 +90,13 @@ function stationValue(c, s, mode = state.mode) {
   if (mode === 'age') return ageRange(s);
   if (mode === 'fare') {
     if (!hasCost(s)) return '?';
-    const v = money(s.cost.amount, c);
+    const v = `${s.cost.estimate && s.cost.amount > 0 ? '~' : ''}${money(s.cost.amount, c)}`;
     return s.cost.amount > 0 ? `${v}/yr` : v;
   }
   if (mode === 'total') {
     const cc = cumulativeCost(c, layoutOf(c), s);
     if (!cc.complete && cc.amount === 0) return '?';
-    return `${cc.complete ? '' : '≥'}${money(cc.amount, c)}`;
+    return `${cc.complete ? '' : '≥'}${cc.estimate ? '~' : ''}${money(cc.amount, c)}`;
   }
   if (mode === 'reach') {
     if (s.share) return `${Math.round(s.share.pct)}%*`;
@@ -184,6 +184,7 @@ function modeControl(cs) {
   </div>
   <p class="modehint">${esc(MODES.find((m) => m.id === state.mode).hint)}.
     ${state.mode === 'total' ? 'Early childcare before compulsory school is left out. “≥” means some stages have no cost data. ' : ''}
+    ${showUnit ? '“~” marks unverified estimates. ' : ''}
     ${showUnit && !['local', 'PPP', 'GDP'].includes(unit()) ? `${esc(info.text)}.` : ''}
     ${showUnit && unit() === 'PPP' ? 'PPP adjusts for price levels, so amounts reflect what the money buys locally (World Bank ICP conversion factors). ' : ''}
     ${showUnit && unit() === 'GDP' ? 'Each amount as a share of the country’s GDP per head, a rough measure of affordability. ' : ''}
@@ -486,6 +487,7 @@ function openPanel(cid, sid, { scroll = false } = {}) {
     const cc = cumulativeCost(c, L, s);
     fare = `<h3>Fare</h3>
       <p class="fare"><b>${esc(local)}</b>${s.cost.amount > 0 ? ' per year' : ''}${conv}${s.cost.src != null ? srcLink(s.cost.src) : ''}</p>
+      ${s.cost.estimate ? `<p class="small est">Unverified estimate: not confirmed against an official source.</p>` : ''}
       ${s.cost.note ? `<p class="small">${esc(s.cost.note)}</p>` : ''}
       ${s.cost.private != null ? `<p class="small">Private providers: about <b>${esc(formatMoney({ value: s.cost.private, currency: c.currency }, { compact: false }))}</b> per year${unit() !== 'local' ? ` (${esc(money(s.cost.private, c, { compact: false }))})` : ''}.</p>` : ''}
       <p class="small">Fare to here: <b>${cc.complete ? '' : 'at least '}${esc(money(cc.amount, c, { compact: false }))}</b> from the start of compulsory school.</p>`;

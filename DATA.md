@@ -72,7 +72,8 @@ Look at `site/js/data/nl.js` for a complete example.
 - `private` (optional) is the typical annual fee at a private provider, where private provision is substantial (e.g. Japan's private universities, Indian private schools). Mention the share of pupils/students in private provision in `note` when you know it.
 - For tertiary, use the fee for a domestic (or EU, where relevant) undergraduate at a public institution. If fees vary, use the most common or median figure and explain in `note`. If there is no tuition, use 0 and mention any small semester/admin fee as the amount when it is mandatory.
 - For childcare (ISCED 0 before compulsory school), give a typical parental fee for a full-time subsidised/public place, after universal subsidies, and say so in `note`.
-- `src` is the index (0-based) into `sources` of the page that supports the figure. Every non-zero amount must have one.
+- `src` is the index (0-based) into `sources` of the page that supports the figure. Every non-zero amount must have one, unless it is marked `estimate: true`.
+- `estimate: true` marks a figure you could not confirm against a source (e.g. derived or typical values). Don't attach a `src` that doesn't actually support the number. The app shows estimates with a "~" and an "unverified estimate" note. Prefer leaving `cost` out over guessing.
 - `note` is a short explanation (≤ 25 words).
 
 ## Shares (optional)

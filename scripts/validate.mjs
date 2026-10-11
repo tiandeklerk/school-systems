@@ -54,7 +54,7 @@ for (const c of countries) {
       if (typeof s.cost.amount !== 'number' || s.cost.amount < 0) err(c, `station ${s.id} cost.amount must be a number ≥ 0`);
       if (s.cost.private != null && typeof s.cost.private !== 'number') err(c, `station ${s.id} cost.private must be a number`);
       if (s.cost.src != null && !c.sources?.[s.cost.src]) err(c, `station ${s.id} cost.src ${s.cost.src} is not a valid index into sources`);
-      if (s.cost.amount > 0 && s.cost.src == null) warn(c, `station ${s.id} has a non-zero cost without a source (cost.src)`);
+      if (s.cost.amount > 0 && s.cost.src == null && !s.cost.estimate) err(c, `station ${s.id} has a non-zero cost without a source: add cost.src, or mark it estimate: true`);
     } else warn(c, `station ${s.id} has no cost`);
     if (s.share != null) {
       if (!(s.share.pct >= 0 && s.share.pct <= 100) || !s.share.of) err(c, `station ${s.id} share needs pct (0–100) and "of"`);

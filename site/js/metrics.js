@@ -81,11 +81,12 @@ function predecessor(c, layout, s) {
 /**
  * Cumulative tuition ("fare to here") from the start of compulsory schooling to the end of
  * station `s`, along the route that leads to it. Pre-school childcare that ends before
- * compulsory school starts is left out. Returns { amount, complete }.
+ * compulsory school starts is left out. Returns { amount, complete, estimate }.
  */
 export function cumulativeCost(c, layout, s) {
   let amount = 0;
   let complete = true;
+  let estimate = false;
   const from = c.compulsory?.from ?? 0;
   for (let cur = s, guard = 0; cur && guard < 60; cur = predecessor(c, layout, cur), guard++) {
     if (cur.isced === 0 && cur.ages[1] <= from) continue;
@@ -93,9 +94,10 @@ export function cumulativeCost(c, layout, s) {
       complete = false;
       continue;
     }
+    if (cur.cost.estimate && cur.cost.amount > 0) estimate = true;
     amount += cur.cost.amount * (cur.ages[1] - cur.ages[0]);
   }
-  return { amount, complete };
+  return { amount, complete, estimate };
 }
 
 /** Cheapest cumulative fare to complete a given ISCED level (over all stations ending a stage at that level). */
