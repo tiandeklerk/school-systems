@@ -57,7 +57,7 @@ Writing 38 countries by hand would have taken weeks. Instead, Claude Code launch
 - never invent a number, and write "about" when a figure is an estimate;
 - run the validator and render its map to an image to check the layout by eye.
 
-The result: **782 stations, 332 lines, 215 transfers and 416 cited sources.** The most-cited domains are Eurydice, GOV.UK, Brazil's gov.br, Argentina's argentina.gob.ar, the Dutch Rijksoverheid, Austria's education ministry, Singapore's MOE, Mexico's gob.mx and Japan's MEXT.
+The first pass produced **782 stations, 332 lines, 215 transfers and 416 cited sources** (461 after the second pass described below). The most-cited domains are Eurydice, GOV.UK, Brazil's gov.br, Argentina's argentina.gob.ar, the Dutch Rijksoverheid, Austria's education ministry, Singapore's MOE, Mexico's gob.mx and Japan's MEXT.
 
 ### 3. Comparable statistics from one source
 
@@ -96,11 +96,53 @@ The most important lesson: **research agents run out of budget.** The shared web
 
 One batch's report was frank that some postgraduate fees were placeholders, with a source attached that didn't actually support the number. That's worse than having no number at all. So the data model got a rule:
 
-- A fee that can't be tied to a source is marked **`estimate: true`**. The app shows it with a "~" and an "unverified estimate" note, and its misleading source link is removed. **29 fees** carry this flag.
-- Where nothing reliable exists, the station has **no cost** and shows "?". There are **19** such stations, mostly Chinese and Singaporean postgraduate fees.
+- A fee that can't be tied to a source is marked **`estimate: true`**. The app shows it with a "~" and an "unverified estimate" note, and its misleading source link is removed.
+- Where nothing reliable exists, the station has **no cost** and shows "?".
 - The validator **refuses** a non-zero fee that has neither a source nor the estimate flag.
 
-A few figures are single examples rather than national averages, and their notes say so: one Japanese city's nursery fees, Delhi University's BA fee, a Punjab ITI. Six citations are Wikipedia, used where official pages wouldn't load. Treat those as pointers, not authority.
+At the end of the first pass, **29 fees** were estimates, **19 stations** had no fee at all (mostly Chinese and Singaporean postgraduate stages), and **8 citations** were Wikipedia, used where official pages wouldn't load. Those numbers were the to-do list for the second pass.
+
+### 7. A second pass to finish the job
+
+A first pass that leaves "?" all over the map isn't finished, so I went back. A small script, [`scripts/audit.mjs`](../scripts/audit.mjs), lists every estimate, every station without a fee and every Wikipedia citation. A link checker ran over all 413 unique URLs and found **9 dead links (404s)**. The agents' own reports listed roughly 60 claims they had written "from memory".
+
+Four agents, split by region, each got a precise checklist instead of a whole country to research. Partway through, the organisation's monthly spend limit cut all four off, twice. Their edits were saved on disk, so once the limit reset they picked up where they had stopped.
+
+| | After pass 1 | After pass 2 |
+|---|---|---|
+| Stations with a sourced fee | 734 | **768** of 782 |
+| Fees marked as estimates | 29 | **14** |
+| Stations with no fee | 19 | **0** |
+| Wikipedia citations | 8 | **0** |
+| Dead links (404) | 9 | **0** |
+| Cited sources | 416 | **461** |
+
+Some highlights of what changed:
+
+- **Gaps filled from official fee tables:**
+  - China: Nanjing's public kindergarten and high-school fee table, Sun Yat-sen University's graduate fees, and Shanghai's vocational and top-up bachelor charters.
+  - Singapore: ECDA's childcare cap and the NUS fee schedule.
+  - Indonesia: UGM's 2026/27 rector's decree.
+  - South Africa: UCT's and UJ's 2026 fee booklets.
+  - Kenya: Egerton University's postgraduate fees.
+  - Portugal: Aveiro's 2026/27 fees circular.
+  - Belgium: UGent's doctoral fee.
+  - Argentina: Córdoba's 2026 postgraduate fees.
+- **Facts that were out of date or wrong:**
+  - Ireland's Budget 2027 (6 October 2026) cut the student contribution to €2,350.
+  - Japan's kōsen tuition became free for years 1–3 from April 2026.
+  - New Zealand's under-3 childcare figure was far too low; it is about NZ$21,000 a year, not NZ$7,000.
+  - Saudi Arabia's Masarat tracks started in 2022–23, after a common first year in 2021–22.
+  - Finland's numerical grades start in grade 4 everywhere, following the 2020 assessment reform.
+  - Polish second-stage trade schools are ISCED 3, not 4.
+- **Softened claims:** "about 18 million out-of-school children" in Nigeria became UNICEF's actual breakdown (10.2 million primary-age plus 8.1 million junior-secondary). Uncited "most cantons" became "15 of 26 cantons" for Switzerland's HarmoS agreement, although that count is still from memory.
+
+What's still open, and labelled as such in the app:
+
+- **Estimates:** 14 fees remain estimates. Nine are Egyptian, because I found no published public-university, postgraduate, technical or Al-Azhar fee schedule, and Egyptian news sites blocked fetching. The other five are a Nigerian college-of-education fee, a Mexican engineering degree, Irish childcare, a Swiss higher-vocational course, and a German Meister course after subsidy.
+- **Blocked or slow sites:** 35 links return 403 to scripts and 23 time out from the build server. Most are Australian, Russian, Japanese and Irish government sites that block bots or non-local traffic; they work in a normal browser.
+- **Single examples:** many fees are one city's or one university's figure, where no national figure exists, for example Nanjing for Chinese schools, UCT for South African postgraduate study, and Delhi University for Indian degrees. Each note says so.
+- **Unchanged claims:** a handful of claims the agents could not re-verify were kept as they were, such as Russia's post-Bologna law (reports conflict on whether it passed), Brazil's tecnólogo ISCED level (INEP's site was down), and several Irish details where every official site returned 403.
 
 ## Guard rails: the validator
 
@@ -123,6 +165,7 @@ A horizontal map 2,400 pixels wide is miserable on a phone. The fix was to let t
 2. **Write the data contract first.** Parallel research only works when everyone fills in the same shape.
 3. **Fan out, then verify.** Agents produced the bulk of the research quickly. Spot-checks caught a confidently wrong Egyptian reform and a pile of placeholder fees.
 4. **Make uncertainty visible.** A "~" and a "?" are more trustworthy than a clean-looking table of numbers nobody checked.
+5. **Budget for a second pass, and make it measurable.** An audit script turned "finish the research" into a to-do list with numbers that go down. Saving work to disk as it went meant a spend limit interrupting the agents twice cost time, not progress.
 
 If you spot something wrong for a country you know, each data file lists its sources, and corrections are very welcome.
 
@@ -136,7 +179,7 @@ If you spot something wrong for a country you know, each data file lists its sou
 - European Commission, [Eurydice: national education systems](https://eurydice.eacea.ec.europa.eu/national-education-systems)
 - [ExchangeRate-API open access endpoint](https://www.exchangerate-api.com/docs/free) (live currency rates)
 
-**Checked directly during the build**
+**Checked directly during the build (both passes)**
 - Rijksoverheid: [Hoogte van het collegegeld](https://www.rijksoverheid.nl/vraag-en-antwoord/hoger-onderwijs/hoogte-van-het-collegegeld-hogeschool-universiteit)
 - Studiekeuze123: [Halvering collegegeld](https://www.studiekeuze123.nl/collegegeld/halvering-collegegeld)
 - DUO: [Schooladvies en doorstroomtoets](https://www.duo.nl/zakelijk/primair-onderwijs/leerlingenadministratie/schooladvies-en-doorstroomtoets/index.jsp)
@@ -147,8 +190,10 @@ If you spot something wrong for a country you know, each data file lists its sou
 - Éducation nationale: [L'obligation de formation des 16–18 ans](https://www.education.gouv.fr/l-obligation-de-formation-des-16-18-ans-306954)
 - Bavarian State Ministry: [first G9 Abitur cohort](https://www.km.bayern.de/meldung/erster-abschlussjahrgang-des-neuen-neunjaehrigen-gymnasiums-erhaelt-abiturzeugnisse)
 - Land NRW: [Rückkehr von G8 zu G9](https://www.land.nrw/pressemitteilung/nach-rueckkehr-von-g8-zu-g9-nordrhein-westfalen-bestehen-rund-27000-schuelerinnen)
+- Irish Times: [Student contribution fees permanently cut by €150 in Budget 2027](https://www.irishtimes.com/your-money/2026/10/06/students-set-for-lower-fees-as-budget-brings-increase-in-education-spending/)
+- National Institute of Technology, Asahikawa College: [2026 tuition support notice](https://www.asahikawa-nct.ac.jp/guide/pdf/R8_tsuikamusho.pdf) (kōsen years 1–3)
 - Stuttgarter Zeitung: [G9 und Schulreform in Baden-Württemberg](https://www.stuttgarter-zeitung.de/lokales/baden-wuerttemberg/g9-und-schulreform-in-baden-wuerttemberg-was-kommt-jetzt-auf-eltern-und-schulkinder-zu-79020740.html)
 
-**Per-country sources.** All 416 sources are listed in the app (each country's "Sources" section) and in the data files under [`site/js/data/`](../site/js/data/).
+**Per-country sources.** All 461 sources are listed in the app (each country's "Sources" section) and in the data files under [`site/js/data/`](../site/js/data/).
 
 **Inspiration.** A Dutch "School Line" map that drew the Dutch system as a metro line.
