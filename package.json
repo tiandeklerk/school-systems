@@ -8,6 +8,7 @@
     "start": "npx --yes serve@14.2.4 site -l 8080",
     "validate": "node scripts/validate.mjs",
     "stats": "node scripts/fetch-stats.mjs",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "audit": "node scripts/audit.mjs"
   }
 }
