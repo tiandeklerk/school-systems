@@ -25,6 +25,10 @@ The design matches [tiandeklerk.com](https://tiandeklerk.com): the same colours,
 
 Each country lists its sources inside the app. Fare figures that could not be confirmed against a source are marked as estimates (shown with "~"). Stations with no reliable figure show "?" rather than a guess. Comparable statistics (attainment, PPP, GDP per capita, exchange rates) come from the World Bank API through `scripts/fetch-stats.mjs`.
 
+## How it was built
+
+See [docs/how-school-lines-was-built.md](docs/how-school-lines-was-built.md), a blog-style write-up of the design, the research process and its limits, with references.
+
 ## Run it
 
 It is a plain static site with no build step, framework or server code. Everything lives in `site/`, and all paths are relative.
