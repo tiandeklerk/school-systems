@@ -5,6 +5,7 @@ export default {
   iso3: 'KEN',
   region: 'Africa',
   currency: 'KES',
+  reviewed: '2026-10',
   name: 'Kenya',
   localName: 'Kenya',
   flag: '🇰🇪',

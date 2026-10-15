@@ -4,6 +4,7 @@ export default {
   iso3: 'GBR',
   region: 'Europe',
   currency: 'GBP',
+  reviewed: '2026-10',
   costNote:
     'State schools and 16–18 education are free; childcare is partly funded and university fees are capped ' +
     'and loan-funded. Figures are for 2025/26–2026/27; private shows independent day-school fees including VAT.',

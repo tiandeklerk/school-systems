@@ -25,9 +25,13 @@ The design matches [tiandeklerk.com](https://tiandeklerk.com): the same colours,
 
 Each country lists its sources inside the app. Fare figures that could not be confirmed against a source are marked as estimates (shown with "~"). Stations with no reliable figure show "?" rather than a guess. Comparable statistics (attainment, PPP, GDP per capita, exchange rates) come from the World Bank API through `scripts/fetch-stats.mjs`.
 
-## How it was built
+## Keeping the data fresh
 
-See [docs/how-school-lines-was-built.md](docs/how-school-lines-was-built.md), a blog-style write-up of the design, the research process and its limits, with references.
+- **Live at runtime:** exchange rates are fetched live in the browser (open.er-api.com, falling back to World Bank averages).
+- **Quarterly, automatic:** the `Quarterly data refresh` GitHub Action re-fetches World Bank / UNESCO-UIS statistics, validates the data, audits open gaps and checks every source link. It opens a review issue, plus a PR when the statistics change.
+- **Quarterly, researched:** a Claude Code routine follows [RESEARCH.md](RESEARCH.md) to check reforms, exam dates and fees, add dated "Recent changes" entries, and open a PR.
+
+Every country shows when its data was last reviewed, together with its recent changes.
 
 ## Run it
 
@@ -58,6 +62,9 @@ site/
 scripts/validate.mjs   data checks (ids, references, overlaps, crossing branches, costs, label fit)
 scripts/preview.mjs    render one country's map to a PNG
 scripts/fetch-stats.mjs  refresh stats.js from the World Bank API
+scripts/audit.mjs      list open research gaps (estimates, missing fees, Wikipedia)
+scripts/check-links.mjs  check every source URL for dead links
+.github/workflows/     PR validation and the quarterly refresh
 ```
 
 ## Adding or correcting a country

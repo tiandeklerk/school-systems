@@ -4,6 +4,7 @@ export default {
   iso3: 'USA',
   region: 'Americas',
   currency: 'USD',
+  reviewed: '2026-10',
   costNote:
     'Public K-12 is free, but childcare and college are mostly paid by families. College figures are average ' +
     'published (sticker) prices for 2025–26 before grants; private shows private nonprofit institutions.',

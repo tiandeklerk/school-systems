@@ -5,6 +5,7 @@ export default {
   iso3: 'BEL',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   name: 'Belgium (Flanders)',
   localName: 'België — Vlaanderen',
   flag: '🇧🇪',

@@ -5,6 +5,10 @@ export default {
   iso3: 'JPN',
   region: 'Asia',
   currency: 'JPY',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2026-04-01', text: "High-school tuition support no longer has an income limit, and it now covers the full tuition of years 1–3 at national kōsen.", src: 11 },
+  ],
   name: 'Japan',
   localName: '日本 Nihon',
   flag: '🇯🇵',

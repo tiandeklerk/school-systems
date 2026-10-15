@@ -4,6 +4,7 @@ export default {
   iso3: 'FIN',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   costNote:
     'Education is free from pre-primary to doctorate for Finnish and EU/EEA students; only small compulsory ' +
     'student fees apply in higher education. Day-care fees are income-based and capped. Figures are for 2026–27.',

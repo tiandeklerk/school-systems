@@ -5,6 +5,7 @@ export default {
   iso3: 'NZL',
   region: 'Oceania',
   currency: 'NZD',
+  reviewed: '2026-10',
   name: 'New Zealand',
   localName: 'Aotearoa New Zealand',
   flag: '🇳🇿',

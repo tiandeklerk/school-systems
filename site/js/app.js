@@ -232,6 +232,23 @@ const attLegend = `<div class="att-legend">${[0, 1, 2, 3, 4, 5, 6, 7, 8]
   .map((l) => `<span><i class="lv lv${l}"></i>${esc(LEVEL_LABEL[l])}</span>`)
   .join('')}</div>`;
 
+// ---------- review date and recent changes ----------
+const fmtMonth = (ym) => new Date(`${ym.slice(0, 7)}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtDate = (d) =>
+  d.length > 7 ? new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : fmtMonth(d);
+
+function updatesBlock(c) {
+  const ups = [...(c.updates || [])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  const reviewed = c.reviewed ? `<span class="muted">Data last reviewed ${esc(fmtMonth(c.reviewed))}</span>` : '';
+  if (!ups.length) return reviewed ? `<p class="reviewed">${reviewed}</p>` : '';
+  return `<div class="updates"><div class="att-title"><b>Recent changes</b>${reviewed}</div><ul>${ups
+    .map((u) => {
+      const s = c.sources[u.src];
+      return `<li><time datetime="${esc(u.date)}">${esc(fmtDate(u.date))}</time><span>${esc(u.text)}${s ? ` <a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">source</a>` : ''}</span></li>`;
+    })
+    .join('')}</ul></div>`;
+}
+
 // ---------- fares summary ----------
 const FARE_LEVELS = [
   { isced: 3, label: 'Finish upper secondary' },
@@ -273,6 +290,7 @@ function renderCountry() {
         ${c.costNote ? `<div class="fact"><b>About the costs</b><span>${esc(c.costNote)}</span></div>` : ''}
       </div>
       ${attainmentBlock(c)}
+      ${updatesBlock(c)}
     </section>
     <div class="legend" role="group" aria-label="Lines: click to highlight">
       <span class="lbl">Lines</span>

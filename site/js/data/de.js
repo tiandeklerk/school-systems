@@ -5,6 +5,10 @@ export default {
   iso3: 'DEU',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2026-06-26', text: "Bavaria's first G9 cohort receives the Abitur after 13 school years; NRW also completes its return to G9 in 2026.", src: 4 },
+  ],
   costNote:
     'Public schools and universities charge no tuition; students pay a Semesterbeitrag. Kita fees are set ' +
     'by Land and municipality, from free to several hundred euros a month. Figures are for 2025/26–2026/27.',

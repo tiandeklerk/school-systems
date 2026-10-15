@@ -4,6 +4,10 @@ export default {
   iso3: 'FRA',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2025-01', text: "The plan to make the brevet compulsory for entry to lycée (seconde) is dropped.", src: 5 },
+  ],
   costNote:
     'Public school is free from maternelle to the bac, and BTS and CPGE in public lycées charge no tuition. ' +
     'Universities charge small national fees plus the CVEC. Figures are for 2026–27; crèche fees depend on income.',

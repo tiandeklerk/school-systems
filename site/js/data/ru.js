@@ -6,6 +6,7 @@ export default {
   iso3: 'RUS',
   region: 'Europe',
   currency: 'RUB',
+  reviewed: '2026-10',
   name: 'Russia',
   localName: 'Россия',
   flag: '🇷🇺',

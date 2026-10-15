@@ -303,3 +303,11 @@ a.src { font-size: 12px; margin-left: 6px; }
 }
 /* Keep vertical compare headers one line high so the age axes stay aligned. */
 .stack.v .stack-label { height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; max-width: 100%; }
+
+/* ---------- recent changes ---------- */
+.updates { margin-top: 16px; }
+.updates ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.updates li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.updates time { font: 600 12px var(--mono); color: var(--muted); padding-top: 2px; }
+.reviewed { margin: 12px 0 0; font-size: 12.5px; }
+@media (max-width: 640px) { .updates li { grid-template-columns: 1fr; gap: 2px; } }

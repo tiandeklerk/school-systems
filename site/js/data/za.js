@@ -5,6 +5,7 @@ export default {
   iso3: 'ZAF',
   region: 'Africa',
   currency: 'ZAR',
+  reviewed: '2026-10',
   name: 'South Africa',
   localName: 'South Africa / Suid-Afrika / iNingizimu Afrika',
   flag: '🇿🇦',

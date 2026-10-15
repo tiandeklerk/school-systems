@@ -6,6 +6,7 @@ export default {
   iso3: 'CHN',
   region: 'Asia',
   currency: 'CNY',
+  reviewed: '2026-10',
   name: 'China',
   localName: '中国 Zhōngguó',
   flag: '🇨🇳',

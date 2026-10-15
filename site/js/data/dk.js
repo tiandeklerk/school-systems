@@ -5,6 +5,7 @@ export default {
   iso3: 'DNK',
   region: 'Europe',
   currency: 'DKK',
+  reviewed: '2026-10',
   name: 'Denmark',
   localName: 'Danmark',
   flag: '🇩🇰',

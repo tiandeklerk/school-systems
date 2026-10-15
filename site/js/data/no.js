@@ -5,6 +5,7 @@ export default {
   iso3: 'NOR',
   region: 'Europe',
   currency: 'NOK',
+  reviewed: '2026-10',
   name: 'Norway',
   localName: 'Norge',
   flag: '🇳🇴',

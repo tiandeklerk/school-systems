@@ -5,6 +5,7 @@ export default {
   iso3: 'CHE',
   region: 'Europe',
   currency: 'CHF',
+  reviewed: '2026-10',
   name: 'Switzerland',
   localName: 'Schweiz / Suisse / Svizzera',
   flag: '🇨🇭',
