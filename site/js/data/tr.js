@@ -6,6 +6,7 @@ export default {
   iso3: 'TUR',
   region: 'Europe',
   currency: 'TRY',
+  reviewed: '2026-10',
   name: 'Türkiye',
   localName: 'Türkiye',
   flag: '🇹🇷',

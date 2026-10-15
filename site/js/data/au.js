@@ -6,6 +6,7 @@ export default {
   iso3: 'AUS',
   region: 'Oceania',
   currency: 'AUD',
+  reviewed: '2026-10',
   name: 'Australia',
   localName: 'Australia',
   flag: '🇦🇺',

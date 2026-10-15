@@ -5,6 +5,7 @@ export default {
   iso3: 'NGA',
   region: 'Africa',
   currency: 'NGN',
+  reviewed: '2026-10',
   name: 'Nigeria',
   localName: 'Nigeria',
   flag: '🇳🇬',

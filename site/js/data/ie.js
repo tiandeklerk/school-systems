@@ -5,6 +5,10 @@ export default {
   iso3: 'IRL',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2026-10-06', text: "Budget 2027 cuts the third-level student contribution by €150 to €2,350 from January 2027, and lowers the childcare fee cap to €550 a month from September 2027.", src: 14 },
+  ],
   name: 'Ireland',
   localName: 'Éire',
   flag: '🇮🇪',

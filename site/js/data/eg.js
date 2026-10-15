@@ -5,6 +5,10 @@ export default {
   iso3: 'EGY',
   region: 'Africa',
   currency: 'EGP',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2025-07-08', text: "Parliament approves the Egyptian Baccalaureate as an optional alternative to Thanaweya Amma, which stays in place.", src: 10 },
+  ],
   name: 'Egypt',
   localName: 'مصر Miṣr',
   flag: '🇪🇬',

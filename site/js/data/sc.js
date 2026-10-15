@@ -4,6 +4,7 @@ export default {
   iso3: 'GBR',
   region: 'Europe',
   currency: 'GBP',
+  reviewed: '2026-10',
   name: 'Scotland',
   localName: 'Scotland (UK)',
   flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',

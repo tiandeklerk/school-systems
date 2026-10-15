@@ -5,6 +5,10 @@ export default {
   iso3: 'CAN',
   region: 'Americas',
   currency: 'CAD',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2026-02-12', text: "Ontario ends its domestic tuition freeze: increases of up to 2% a year are allowed from fall 2026.", src: 8 },
+  ],
   name: 'Canada (Ontario)',
   localName: 'Ontario, Canada',
   flag: '🇨🇦',

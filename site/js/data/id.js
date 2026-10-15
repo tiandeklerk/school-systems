@@ -7,6 +7,7 @@ export default {
   iso3: 'IDN',
   region: 'Asia',
   currency: 'IDR',
+  reviewed: '2026-10',
   name: 'Indonesia',
   localName: 'Indonesia',
   flag: '🇮🇩',

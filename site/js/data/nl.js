@@ -5,6 +5,7 @@ export default {
   iso3: 'NLD',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   costNote:
     'School is free from age 4 to 18; parents may be asked for a voluntary contribution. Childcare, mbo ' +
     'for students aged 18+ and higher education charge fees. Figures are for 2026 or the 2026/27 school year.',
@@ -275,8 +276,8 @@ export default {
     { title: 'Nuffic — Education system the Netherlands', url: 'https://www.nuffic.nl/en/education-systems/the-netherlands' },
     { title: 'Rijksoverheid — Bedragen kinderopvangtoeslag 2026', url: 'https://www.rijksoverheid.nl/onderwerpen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2026' },
     { title: 'VNG — Adviestabel ouderbijdrage peuteropvang 2026', url: 'https://vng.nl/nieuws/vng-adviestabel-ouderbijdrage-peuteropvang-2026' },
-    { title: 'Rijksoverheid — Is de vrijwillige ouderbijdrage verplicht?', url: 'https://www.rijksoverheid.nl/onderwerpen/financiering-onderwijs/vraag-en-antwoord/is-de-vrijwillige-ouderbijdrage-op-de-basisschool-en-middelbare-school-verplicht' },
-    { title: 'Rijksoverheid — Kosten voor mijn kind in het voortgezet onderwijs', url: 'https://www.rijksoverheid.nl/onderwerpen/voortgezet-onderwijs/vraag-en-antwoord/kosten-voor-kind-in-voortgezet-onderwijs' },
+    { title: 'Rijksoverheid — Is de vrijwillige ouderbijdrage verplicht?', url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/financiering-onderwijs/is-de-vrijwillige-ouderbijdrage-op-de-basisschool-en-middelbare-school-verplicht' },
+    { title: 'Rijksoverheid — Kosten voor mijn kind in het voortgezet onderwijs', url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/voortgezet-onderwijs/kosten-voor-kind-in-voortgezet-onderwijs' },
     { title: 'Rijksoverheid — Hoogte lesgeld en cursusgeld mbo', url: 'https://www.rijksoverheid.nl/vraag-en-antwoord/middelbaar-beroepsonderwijs/hoogte-lesgeld-en-cursusgeld-mbo' },
     { title: 'Rijksoverheid — Hoogte van het collegegeld (2026–2027: €2,694)', url: 'https://www.rijksoverheid.nl/vraag-en-antwoord/hoger-onderwijs/hoogte-van-het-collegegeld-hogeschool-universiteit' },
     { title: 'Studiekeuze123 — Halvering collegegeld gestopt per 2024–2025', url: 'https://www.studiekeuze123.nl/collegegeld/halvering-collegegeld' },

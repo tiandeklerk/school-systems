@@ -5,6 +5,10 @@ export default {
   iso3: 'ARG',
   region: 'Americas',
   currency: 'ARS',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2026-10-06', text: "A court orders the government to apply the University Financing Law (Ley 27.795), which a 2025 decree had suspended.", src: 7 },
+  ],
   name: 'Argentina',
   localName: 'Argentina',
   flag: '🇦🇷',

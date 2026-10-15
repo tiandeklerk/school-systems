@@ -4,6 +4,7 @@ export default {
   iso3: 'AUT',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   name: 'Austria',
   localName: 'Österreich',
   flag: '🇦🇹',

@@ -5,6 +5,7 @@ export default {
   iso3: 'ESP',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   name: 'Spain',
   localName: 'España',
   flag: '🇪🇸',

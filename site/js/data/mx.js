@@ -4,6 +4,7 @@ export default {
   iso3: 'MEX',
   region: 'Americas',
   currency: 'MXN',
+  reviewed: '2026-10',
   name: 'Mexico',
   localName: 'México',
   flag: '🇲🇽',

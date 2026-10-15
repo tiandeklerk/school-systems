@@ -6,6 +6,7 @@ export default {
   iso3: 'POL',
   region: 'Europe',
   currency: 'PLN',
+  reviewed: '2026-10',
   name: 'Poland',
   localName: 'Polska',
   flag: '🇵🇱',

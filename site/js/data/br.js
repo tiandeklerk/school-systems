@@ -6,6 +6,7 @@ export default {
   iso3: 'BRA',
   region: 'Americas',
   currency: 'BRL',
+  reviewed: '2026-10',
   name: 'Brazil',
   localName: 'Brasil',
   flag: '🇧🇷',

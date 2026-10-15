@@ -6,6 +6,7 @@ export default {
   iso3: 'ITA',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   name: 'Italy',
   localName: 'Italia',
   flag: '🇮🇹',

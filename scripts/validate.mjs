@@ -30,6 +30,12 @@ for (const c of countries) {
   if (c.currency && !/^[A-Z]{3}$/.test(c.currency)) err(c, 'currency must be an ISO 4217 code');
   if (c.region && !REGIONS.includes(c.region)) err(c, `region must be one of ${REGIONS.join(', ')}`);
   if (c.compulsory && !(c.compulsory.from < c.compulsory.to)) err(c, 'compulsory.from must be < compulsory.to');
+  if (c.reviewed != null && !/^\d{4}-\d{2}$/.test(c.reviewed)) err(c, 'reviewed must be YYYY-MM');
+  for (const u of c.updates || []) {
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(u.date || '')) err(c, `update "${u.text}" needs a date (YYYY-MM or YYYY-MM-DD)`);
+    if (!u.text) err(c, 'update needs text');
+    if (u.src == null || !c.sources?.[u.src]) err(c, `update "${u.text}" needs a valid src index`);
+  }
   for (const [i, s] of (c.sources || []).entries())
     if (!s.title || !/^https?:\/\//.test(s.url || '')) err(c, `source #${i} needs a title and an http(s) url`);
 

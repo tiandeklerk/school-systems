@@ -5,6 +5,7 @@ export default {
   iso3: 'SGP',
   region: 'Asia',
   currency: 'SGD',
+  reviewed: '2026-10',
   name: 'Singapore',
   localName: 'Singapura · 新加坡 · சிங்கப்பூர்',
   flag: '🇸🇬',

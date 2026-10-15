@@ -6,6 +6,10 @@ export default {
   iso3: 'SAU',
   region: 'Middle East',
   currency: 'SAR',
+  reviewed: '2026-10',
+  updates: [
+    { date: '2022-09', text: "The Masarat track system is fully in place: a common first year of secondary school, then five specialised tracks.", src: 6 },
+  ],
   name: 'Saudi Arabia',
   localName: 'المملكة العربية السعودية',
   flag: '🇸🇦',

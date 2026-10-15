@@ -25,6 +25,8 @@ Look at `site/js/data/nl.js` for a complete example.
 | `summary` | 3–5 sentences: structure, when and how pupils are sorted, main routes, how higher education works |
 | `ageNote` | how ages / cut-off dates work, regional variation |
 | `compulsory` | `{ from, to, label, note, extendedTo?, extendedLabel?, extendedNote? }` (ages; the extended part is a training/participation duty beyond full-time compulsory school) |
+| `reviewed` | month the country's data was last checked end-to-end, `YYYY-MM` |
+| `updates` | optional news log: `[{ date: 'YYYY-MM-DD', text, src }]` of recent reforms or fee changes, shown as "Recent changes" (newest five) |
 | `costNote` | one or two sentences on what the costs mean in this country (public vs private, what is free, year of the figures) |
 | `lines` | the routes (see below) |
 | `stations` | the stages (see below) |

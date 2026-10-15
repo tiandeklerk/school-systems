@@ -6,6 +6,7 @@ export default {
   iso3: 'IND',
   region: 'Asia',
   currency: 'INR',
+  reviewed: '2026-10',
   name: 'India',
   localName: 'भारत (Bhārat)',
   flag: '🇮🇳',

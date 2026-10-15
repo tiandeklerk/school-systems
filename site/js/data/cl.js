@@ -6,6 +6,7 @@ export default {
   iso3: 'CHL',
   region: 'Americas',
   currency: 'CLP',
+  reviewed: '2026-10',
   name: 'Chile',
   localName: 'Chile',
   flag: '🇨🇱',

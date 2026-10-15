@@ -5,6 +5,7 @@ export default {
   iso3: 'SWE',
   region: 'Europe',
   currency: 'SEK',
+  reviewed: '2026-10',
   name: 'Sweden',
   localName: 'Sverige',
   flag: '🇸🇪',

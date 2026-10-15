@@ -4,6 +4,7 @@ export default {
   iso3: 'PRT',
   region: 'Europe',
   currency: 'EUR',
+  reviewed: '2026-10',
   name: 'Portugal',
   localName: 'Portugal',
   flag: '🇵🇹',

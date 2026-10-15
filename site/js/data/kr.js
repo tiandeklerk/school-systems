@@ -5,6 +5,7 @@ export default {
   iso3: 'KOR',
   region: 'Asia',
   currency: 'KRW',
+  reviewed: '2026-10',
   name: 'South Korea',
   localName: '대한민국 Daehan Minguk',
   flag: '🇰🇷',
