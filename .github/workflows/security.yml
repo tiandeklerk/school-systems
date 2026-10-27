@@ -10,6 +10,6 @@ permissions:
   contents: read
 jobs:
   security:
-    uses: tiandklerk/ci-workflows/.github/workflows/security.yml@v1
+    uses: tiandeklerk/ci-workflows/.github/workflows/security.yml@v1
     with:
       android: false
