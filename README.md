@@ -67,3 +67,7 @@ See [DATA.md](DATA.md) for the full schema, including the cost and share fields.
 ## Accuracy notes
 
 The data was checked against official sources as of October 2026. For example, the Dutch 2025–26 doorstroomtoets timeline: provisional advice 10–31 January, test from late January to 15 February, final advice by 24 March. It also covers the 2025 decision in France *not* to require the brevet for lycée entry, and Germany's return to G9 in most western Länder. Systems change, and regional variation (German Länder, US states) is summarised in the descriptions rather than drawn as separate maps. Corrections are welcome. This is an overview, not official guidance.
+
+## Licence
+
+The code and text are available under the [MIT licence](LICENSE). Data and figures from other sources, such as the World Bank and UNESCO, stay under their own terms; each country lists its sources in the app.
